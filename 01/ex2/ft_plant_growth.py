@@ -8,7 +8,7 @@ class Plant:
         print(f"{self.name}: {self.height}cm, {self.age} days old")
 
     def grow(self, growth):
-        self.height += growth
+        self.height = round(self.height + growth, 1)
 
     def pass_days(self, days):
         self.age += days
@@ -16,6 +16,7 @@ class Plant:
 
 if __name__ == "__main__":
     rose = Plant("Rose", 25, 30)
-    rose.grow(0.3)
-    rose.pass_days(1)
-    rose.show()
+    for i in range(7):
+        rose.grow(0.3)
+        rose.pass_days(1)
+        rose.show()
