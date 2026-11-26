@@ -1,5 +1,4 @@
 import random
-from curses import keyname
 
 
 def main() -> None:
@@ -21,7 +20,7 @@ def main() -> None:
     print(f"New list with all names capitalized: {all_players_capitalized}")
 
     player_only_capitalized = [name for name in players if name[0].isupper()]
-    print(f"New list of capitalized names only: {player_only_capitalized}\n")
+   print(f"New list of capitalized names only: {player_only_capitalized}\n")
 
     score_dict = {
         name: random.randint(1, 10) for name in player_only_capitalized
