@@ -1,0 +1,85 @@
+import sys
+import typing
+
+
+def recover_file(name: str) -> str | None:
+    print(f"Accessing file '{name}'")
+    try:
+        file: typing.IO[str] = open(name, "r")
+    except (OSError, ValueError) as error:
+        print(f"Error opening file '{name}': {error}")
+        return None
+    try:
+        content = file.read()
+    except (OSError, ValueError) as error:
+        print(f"Error reading file '{name}': {error}")
+        return None
+    finally:
+        file.close()
+    print("---\n")
+    print(content)
+    print("---")
+    print(f"File '{name}' closed.")
+    return content
+
+
+def transform(content: str) -> str:
+    new_content = content.replace("\n", "#\n")
+    if content and not content.endswith("\n"):
+        new_content += "#"
+    return new_content
+
+
+def ask_file_name() -> str:
+    try:
+        return input("Enter new file name (or empty): ")
+    except (EOFError, KeyboardInterrupt):
+        print()
+        return ""
+
+
+def save_file(name: str, content: str) -> bool:
+    print(f"Saving data to '{name}'")
+    try:
+        file: typing.IO[str] = open(name, "w")
+    except (OSError, ValueError) as error:
+        print(f"Error opening file '{name}': {error}")
+        return False
+    try:
+        # close() can fail too: it writes the data still in the buffer
+        try:
+            file.write(content)
+        finally:
+            file.close()
+    except (OSError, ValueError) as error:
+        print(f"Error writing file '{name}': {error}")
+        return False
+    return True
+
+
+def main() -> None:
+    if len(sys.argv) != 2:
+        print("Usage: ft_archive_creation.py <file>")
+        return
+    print("=== Cyber Archives Recovery & Preservation ===")
+    content = recover_file(sys.argv[1])
+    if content is None:
+        return
+
+    new_content = transform(content)
+    print("\nTransform data:")
+    print("---\n")
+    print(new_content)
+    print("---")
+
+    new_name = ask_file_name()
+    if not new_name:
+        print("Not saving data.")
+    elif save_file(new_name, new_content):
+        print(f"Data saved in file '{new_name}'.")
+    else:
+        print("Data not saved.")
+
+
+if __name__ == "__main__":
+    main()
