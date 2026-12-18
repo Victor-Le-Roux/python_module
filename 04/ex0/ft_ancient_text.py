@@ -10,14 +10,15 @@ def recover_file(name: str) -> None:
         print(f"Error opening file '{name}': {error}")
         return
     try:
-        content = file.read()
+        try:
+            content = file.read()
+        finally:
+            file.close()
     except (OSError, ValueError) as error:
         print(f"Error reading file '{name}': {error}")
         return
-    finally:
-        file.close()
-    print("---\n")
-    print(content)
+    print("---")
+    print(content, end="" if not content or content.endswith("\n") else "\n")
     print("---")
     print(f"File '{name}' closed.")
 

@@ -27,9 +27,9 @@ def main() -> None:
     result = secure_archive("ancient_fragment.txt", "read")
     print(result)
 
-    print("\nUsing 'secure_archive' to write previous content to a new file:")
     success, content = result
     if success:
+        print("\nUsing 'secure_archive' to write to a new file:")
         print(secure_archive("new_fragment.txt", "write", content))
     else:
         print("No content to write: the previous read failed")

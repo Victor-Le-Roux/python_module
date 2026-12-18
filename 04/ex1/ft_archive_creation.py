@@ -10,17 +10,22 @@ def recover_file(name: str) -> str | None:
         print(f"Error opening file '{name}': {error}")
         return None
     try:
-        content = file.read()
+        try:
+            content = file.read()
+        finally:
+            file.close()
     except (OSError, ValueError) as error:
         print(f"Error reading file '{name}': {error}")
         return None
-    finally:
-        file.close()
-    print("---\n")
-    print(content)
-    print("---")
+    show_content(content)
     print(f"File '{name}' closed.")
     return content
+
+
+def show_content(content: str) -> None:
+    print("---")
+    print(content, end="" if not content or content.endswith("\n") else "\n")
+    print("---")
 
 
 def transform(content: str) -> str:
@@ -35,6 +40,9 @@ def ask_file_name() -> str:
         return input("Enter new file name (or empty): ")
     except (EOFError, KeyboardInterrupt):
         print()
+        return ""
+    except (OSError, ValueError) as error:
+        print(f"Error reading input: {error}")
         return ""
 
 
@@ -67,10 +75,8 @@ def main() -> None:
         return
 
     new_content = transform(content)
-    print("\nTransform data:")
-    print("---\n")
-    print(new_content)
-    print("---")
+    print("Transform data:")
+    show_content(new_content)
 
     new_name = ask_file_name()
     if not new_name:

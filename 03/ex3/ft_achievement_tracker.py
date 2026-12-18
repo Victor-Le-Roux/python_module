@@ -1,62 +1,59 @@
+import random
 
 
-class Player:
-    def __init__(self, achievement):
-        self.achievement = achievement
+ACHIEVEMENTS = [
+    "Crafting Genius",
+    "Strategist",
+    "World Savior",
+    "Speed Runner",
+    "Survivor",
+    "Master Explorer",
+    "Treasure Hunter",
+    "Unstoppable",
+    "First Steps",
+    "Collector Supreme",
+    "Untouchable",
+    "Sharp Mind",
+    "Boss Slayer",
+    "Hidden Path Finder",
+]
 
 
-def print_achievement(Alice: Player, Bob: Player,Charlie: Player,Dylan: Player,distinct_achievement: set):
-    print(f"Player Alice: {Alice.achievement}")
-    print(f"Player Bob: {Bob.achievement}")
-    print(f"Player Charlie: {Charlie.achievement}")
-    print(f"Player Dylan: {Dylan.achievement}\n")
-
-    print(f"All distinct achievements: {distinct_achievement}\n")
+def gen_player_achievements() -> set[str]:
+    count = random.randint(5, 9)
+    return set(random.sample(ACHIEVEMENTS, count))
 
 
-def unique_achievement(Alice: Player, Bob: Player, Charlie: Player, Dylan: Player,distinct_achievement: set):
-    print(f"Only Alice has:{Alice.achievement.difference(Bob.achievement,Charlie.achievement,Dylan.achievement)}")
-    print(f"Only Bob has:{Bob.achievement.difference(Alice.achievement,Charlie.achievement,Dylan.achievement)}")
-    print(f"Only Charlie has:{Charlie.achievement.difference(Alice.achievement,Bob.achievement,Dylan.achievement)}")
-    print(f"Only Dylan has:{Dylan.achievement.difference(Alice.achievement,Charlie.achievement,Bob.achievement)}\n")
+def main() -> None:
+    print("=== Achievement Tracker System ===")
+    alice = gen_player_achievements()
+    bob = gen_player_achievements()
+    charlie = gen_player_achievements()
+    dylan = gen_player_achievements()
+    players = (
+        ("Alice", alice),
+        ("Bob", bob),
+        ("Charlie", charlie),
+        ("Dylan", dylan),
+    )
+    for name, earned in players:
+        print(f"Player {name}: {earned}")
 
+    distinct = alice.union(bob, charlie, dylan)
+    common = alice.intersection(bob, charlie, dylan)
+    print(f"All distinct achievements: {distinct}")
+    print(f"Common achievements: {common}")
 
-def missing_achievement(Alice: Player, Bob: Player, Charlie: Player, Dylan: Player,distinct_achievement: set):
-    print(f"Alice is missing: {set(distinct_achievement).difference(Alice.achievement)}")
-    print(f"Bob is missing: {set(distinct_achievement).difference(Bob.achievement)}")
-    print(f"Charlie is missing: {set(distinct_achievement).difference(Charlie.achievement)}")
-    print(f"Dylan is missing: {set(distinct_achievement).difference(Dylan.achievement)}")
+    for name, earned in players:
+        others: list[set[str]] = []
+        for other_name, other_earned in players:
+            if name != other_name:
+                others.append(other_earned)
+        print(f"Only {name} has: {earned.difference(*others)}")
 
-
-def main():
-    distinct_achievement = {
-            "Crafting Genius", "Strategist", "World Savior",
-            "Speed Runner", "Survivor", "Master Explorer", "Treasure Hunter",
-            "Unstoppable", "First Steps", "Collector Supreme", "Untouchable",
-            "Sharp Mind", "Boss Slayer"}
-    Alice = Player(achievement={
-        "Crafting Genius", "World Savior", "Master Explorer",
-        "Collector Supreme", "Untouchable", "Boss Slayer"})
-    Bob = Player(achievement={
-        "Crafting Genius", "Strategist",
-        "World Savior", "Master Explorer",
-        "Unstoppable", "Collector Supreme", "Untouchable"})
-    Charlie = Player(achievement={
-        "Strategist", "Speed Runner", "Survivor",
-        "Master Explorer", "Treasure Hunter",
-        "First Steps", "Collector Supreme",
-        "Untouchable", "Sharp Mind"})
-    Dylan = Player(achievement={
-        "Strategist", "Speed Runner", "Unstoppable",
-        "Untouchable", "Boss Slayer"})
-
-    print("=== Achievement Tracker System ===\n")
-    print_achievement(Alice, Bob, Charlie, Dylan, distinct_achievement)
-
-    print(f"Common achievements: {set(Alice.achievement).intersection(Bob.achievement,Charlie.achievement, Dylan.achievement)}\n")
-
-    unique_achievement(Alice, Bob, Charlie, Dylan, distinct_achievement)
-    missing_achievement(Alice, Bob, Charlie, Dylan, distinct_achievement)
+    catalog = set(ACHIEVEMENTS)
+    for name, earned in players:
+        print(f"{name} is missing: {catalog.difference(earned)}")
 
 
 if __name__ == "__main__":

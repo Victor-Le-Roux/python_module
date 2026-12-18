@@ -1,5 +1,5 @@
-def ft_count_harvest_iterative():
+def ft_count_harvest_iterative() -> None:
     harvest_day = int(input("Days until harvest: "))
-    for i in range(harvest_day):
-        print(f"Day {i+1}")
+    for day in range(1, harvest_day + 1):
+        print(f"Day {day}")
     print("Harvest time!")

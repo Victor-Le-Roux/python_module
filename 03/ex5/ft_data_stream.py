@@ -1,8 +1,8 @@
 import random
-from typing import Generator
+import typing
 
 
-def gen_event() -> Generator[tuple[str, str], None, None]:
+def gen_event() -> typing.Generator[tuple[str, str], None, None]:
     players = ["alice", "bob", "charlie", "dylan"]
     actions = [
         "run",
@@ -21,13 +21,13 @@ def gen_event() -> Generator[tuple[str, str], None, None]:
 
 def consume_event(
     events: list[tuple[str, str]],
-) -> Generator[tuple[str, str], None, None]:
+) -> typing.Generator[tuple[str, str], None, None]:
     while len(events) > 0:
         index = random.randrange(len(events))
         yield events.pop(index)
 
 
-def main():
+def main() -> None:
     print("=== Game Data Stream Processor ===")
     stream = gen_event()
     for i in range(1000):

@@ -1,23 +1,28 @@
 class Plant:
-    def __init__(self, name, height, age):
+    def __init__(self, name: str, height: float, age: int) -> None:
         self.name = name
         self.height = height
-        self.age = age
+        self.days_old = age
 
-    def show(self):
-        print(f"{self.name}: {self.height}cm, {self.age} days old")
+    def show(self) -> None:
+        print(f"{self.name}: {self.height:.1f}cm, {self.days_old} days old")
 
-    def grow(self, growth):
+    def grow(self, growth: float = 0.8) -> None:
         self.height += growth
 
-    def pass_days(self, days):
-        self.age += days
+    def age(self, days: int = 1) -> None:
+        self.days_old += days
 
 
 if __name__ == "__main__":
-    Rose = Plant("Rose", 25.0, 30)
-    Oak = Plant("Oak", 200.0, 365)
-    Cactus = Plant("Cactus", 5.0, 90)
-    Sunflower = Plant("Sunflower", 80.0, 45)
-    Fern = Plant("Fern", 15.0, 120)
-    print(Rose.show())
+    plants = (
+        Plant("Rose", 25.0, 30),
+        Plant("Oak", 200.0, 365),
+        Plant("Cactus", 5.0, 90),
+        Plant("Sunflower", 80.0, 45),
+        Plant("Fern", 15.0, 120),
+    )
+    print("=== Plant Factory Output ===")
+    for plant in plants:
+        print("Created: ", end="")
+        plant.show()

@@ -1,48 +1,56 @@
 import math
 
 
-class Player:
-    def __init__(self):
-        self.x = 0.0
-        self.y = 0.0
-        self.z = 0.0
-        self.set_coordinate()
-
-    def set_coordinate(self):
+def get_player_pos() -> tuple[float, float, float]:
+    while True:
+        line = input("Enter new coordinates as floats in format 'x,y,z': ")
         try:
-            self.x = float(input("x coordinate "))
-            self.y = float(input("y coordinate "))
-            self.z = float(input("z coordinate "))
-        except ValueError as e:
-            print(f"Enter new coordinates as floats in format \
-'x,y,z': {e}")
-            self.set_coordinate()
+            x_text, y_text, z_text = line.split(",", 3)
+        except ValueError:
+            print("Invalid syntax")
+            continue
 
-    def print_distance_center(self):
-        print(f"It includes: X={self.x}, Y={self.y}, Z={self.z}")
-        distance = math.sqrt((self.x-0)**2 + (self.y-0)**2 + (self.z-0)**2)
-        print(f"Distance to center: {round(distance, 4)}")
-
-    def print_distance_to(self, other):
-        distance = math.sqrt(
-            (other.x - self.x) ** 2
-            + (other.y - self.y) ** 2
-            + (other.z - self.z) ** 2
-        )
-        print(f"Distance between the 2 sets of coordinates: {round(distance,4)}")
+        coordinates: list[float] = []
+        for value in (x_text, y_text, z_text):
+            try:
+                coordinates.append(float(value))
+            except ValueError as error:
+                print(f"Error on parameter '{value.strip()}': {error}")
+                break
+        else:
+            x, y, z = coordinates
+            return x, y, z
 
 
-def get_player_pos():
-    print("=== Game Coordinate System ===\n")
-    print("Get a first set of coordinates")
-    First_player = Player()
-    print(f"Got a first tuple:({First_player.x},{First_player.y},\
-{First_player.z})")
-    First_player.print_distance_center()
-    print("\nGet a second set of coordinates")
-    Second_player = Player()
-    Second_player.print_distance_to(First_player)
+def distance_between(
+    first: tuple[float, float, float],
+    second: tuple[float, float, float],
+) -> float:
+    dx = second[0] - first[0]
+    dy = second[1] - first[1]
+    dz = second[2] - first[2]
+    return math.sqrt(dx * dx + dy * dy + dz * dz)
+
+
+def main() -> None:
+    print("=== Game Coordinate System ===")
+    try:
+        print("Get a first set of coordinates")
+        first = get_player_pos()
+        print(f"Got a first tuple: {first}")
+        x, y, z = first
+        print(f"It includes: X={x}, Y={y}, Z={z}")
+        center = distance_between(first, (0.0, 0.0, 0.0))
+        print(f"Distance to center: {round(center, 4)}")
+
+        print("Get a second set of coordinates")
+        second = get_player_pos()
+        distance = distance_between(first, second)
+        print(f"Distance between the 2 sets of coordinates: "
+              f"{round(distance, 4)}")
+    except EOFError:
+        print("\nNo more coordinate input.")
 
 
 if __name__ == "__main__":
-    get_player_pos()
+    main()

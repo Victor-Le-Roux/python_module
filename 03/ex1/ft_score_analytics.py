@@ -1,26 +1,31 @@
 import sys
 
 
-def main():
-    if len(sys.argv) < 2:
-        print("=== Player Score Analytics ===")
-        print("No scores provided. Usage: python3 ft_score_analytics.py <score1> <score2> ...")
-        return
-    len_arg = len(sys.argv)
-    score = []
-
-    for i in range(1, len_arg):
+def main() -> None:
+    print("=== Player Score Analytics ===")
+    scores: list[int] = []
+    for arg in sys.argv[1:]:
         try:
-            score.append(int(sys.argv[i]))
+            scores.append(int(arg))
         except ValueError:
-            print(f"Invalid parameter: '{sys.argv[i]}'")
-            return
-    print(f"Scores processed:  {score}")
-    print(f"Total players: {len_arg - 1}")
-    print(f"Total score: {sum(score)}")
-    print(f"Averge score: {sum(score) / len(score)}")
-    print(f"Low score: {min(score)}")
-    print(f"Score Range: {max(score) - min(score)}")
+            print(f"Invalid parameter: '{arg}'")
+
+    if not scores:
+        print("No scores provided. Usage: "
+              "python3 ft_score_analytics.py <score1> <score2> ...")
+        return
+
+    count = len(scores)
+    total = sum(scores)
+    high = max(scores)
+    low = min(scores)
+    print(f"Scores processed: {scores}")
+    print(f"Total players: {count}")
+    print(f"Total score: {total}")
+    print(f"Average score: {total / count}")
+    print(f"High score: {high}")
+    print(f"Low score: {low}")
+    print(f"Score range: {high - low}")
 
 
 if __name__ == "__main__":
